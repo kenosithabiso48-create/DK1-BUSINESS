@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DK1 - Securing Your Farm's Future</title>
+    <meta name="theme-color" content="#1a3a2b">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        :root {
+            --primary-dark: #1a3a2b;
+            --primary-medium: #2d5d3e;
+            --primary-light: #4a8060;
+            --accent-gold: #c9a66b;
+            --accent-copper: #b8735c;
+            --background: #fafaf8;
+            --surface: #ffffff;
+            --sidebar-bg: #f0ede6;
+            --text-dark: #1a1a1a;
+            --text-medium: #4a4a4a;
+            --text-light: #767676;
+            --border: #e8e5df;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+        
+        /* Hero */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 50%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 10;
+            max-width: 900px;
+            width: 100%;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-title {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+        
+        .hero-tagline {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        .hero-btn {
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 0 10px;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+        
+        /* Auth Modal - Compact */
+        .auth-modal, .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .auth-content, .modal-content {
+            background: white;
+            margin: 20px auto;
+            padding: 0;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-content {
+            max-width: 900px;
+        }
+        
+        .auth-header, .modal-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium));
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+            border-radius: 16px 16px 0 0;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .auth-body, .modal-body {
+            padding: 30px 20px;
+        }
+        
+        .modal-body {
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: var(--background);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .auth-tab.active {
+            background: var(--primary-medium);
+            color: white;
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        
+        .form-group input, .form-group select, .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-medium);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .error-message {
+            color: var(--accent-copper);
+            font-size: 12px;
+            margin-top: 6px;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .auth-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary-medium);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .admin-link {
+            text-align: center;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+        }
+        
+        .admin-link a {
+            color: var(--accent-copper);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        
+        /* Main App */
+        .app-container {
+            display: none;
+        }
+        
+        .app-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium));
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        
+        .app-logo {
+            font-size: 24px;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .logout-btn {
+            padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .app-body {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, var(--sidebar-bg) 0%, #e8e4d9 100%);
+            border-right: 1px solid var(--border);
+            padding: 20px 0;
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-item {
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 4px solid transparent;
+            margin: 4px 0;
+        }
+        
+        .nav-item:hover {
+            background: rgba(45, 93, 62, 0.1);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(45, 93, 62, 0.15), transparent);
+            border-left-color: var(--primary-medium);
+            font-weight: 600;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 8px rgba(45, 93, 62, 0.1);
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        .page-title {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        
+        .page-subtitle {
+            color: var(--text-medium);
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+        
+        /* Dashboard Components */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium));
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .welcome-title {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .quick-action-card {
+            background: var(--surface);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .quick-action-card:active {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .quick-action-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-medium), var(--primary-light));
+        }
+        
+        .stat-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-medium);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .content-card {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+        
+        .content-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+        
+        /* Livestock Grid */
+        .cattle-filters {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .filter-chip {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+        }
+        
+        .filter-chip.active {
+            background: var(--primary-medium);
+            color: white;
+            border-color: var(--primary-medium);
+        }
+        
+        .cattle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .cattle-card {
+            background: var(--surface);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+        
+        .cattle-card.example {
+            border: 2px dashed var(--accent-copper);
+        }
+        
+        .example-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--accent-copper);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            z-index: 10;
+        }
+        
+        .cattle-image-container {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f5f5f3, #e8e5df);
+            position: relative;
+        }
+        
+        .cattle-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cattle-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+        }
+        
+        .cattle-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 12px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        
+        .cattle-info {
+            padding: 18px;
+        }
+        
+        .cattle-tag {
+            font-size: 22px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 4px;
+        }
+        
+        .cattle-breed {
+            font-size: 13px;
+            color: var(--text-medium);
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+        
+        .cattle-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+        }
+        
+        .cattle-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .detail-label {
+            font-size: 10px;
+            color: var(--text-medium);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .detail-value {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .health-status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        
+        .health-excellent { background: #d1fae5; color: #065f46; }
+        .health-good { background: #dbeafe; color: #1e40af; }
+        .health-monitor { background: #fef3c7; color: #92400e; }
+        
+        /* Image Gallery */
+        .image-upload-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--background);
+            border-radius: 12px;
+            border: 2px dashed var(--border);
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .image-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+        }
+        
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .image-remove {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 24px;
+            height: 24px;
+            background: rgba(184, 115, 92, 0.9);
+            color: white;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .upload-btn {
+            padding: 12px 24px;
+            background: var(--primary-medium);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            width: 100%;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            flex: 1;
+        }
+        
+        .btn-primary {
+            background: var(--primary-medium);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--background);
+            color: var(--text-dark);
+            border: 2px solid var(--border);
+        }
+        
+        .add-cattle-fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            border: none;
+            font-size: 28px;
+            color: var(--primary-dark);
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(201, 166, 107, 0.4);
+            z-index: 100;
+            display: none;
+        }
+        
+        .progress-bar {
+            background: var(--border);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary-medium), var(--primary-light));
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        /* Future Features Section */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .feature-card {
+            background: var(--surface);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-copper));
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .feature-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+        
+        .feature-description {
+            font-size: 14px;
+            color: var(--text-medium);
+            line-height: 1.6;
+        }
+        
+        .feature-status {
+            margin-top: 12px;
+            padding: 6px 12px;
+            background: var(--background);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .status-coming { color: var(--accent-gold); }
+        .status-current { color: var(--primary-medium); }
+        
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .comparison-table th {
+            background: var(--primary-dark);
+            color: white;
+            font-weight: 700;
+        }
+        
+        .comparison-table tr:hover {
+            background: var(--background);
+        }
+        
+        .check-yes {
+            color: var(--primary-medium);
+            font-weight: 700;
+        }
+        
+        .check-no {
+            color: var(--accent-copper);
+            font-weight: 700;
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 48px; }
+            .menu-toggle { display: block; }
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 70px;
+                height: calc(100vh - 70px);
+                z-index: 99;
+                transform: translateX(-100%);
+            }
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            .main-content { padding: 15px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .cattle-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .comparison-table {
+                font-size: 12px;
+            }
+            .comparison-table th, .comparison-table td {
+                padding: 10px;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .form-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <div class="hero-section" id="heroSection">
+        <div class="hero-content">
+            <div class="hero-logo">DK1</div>
+            <h1 class="hero-title">DK1</h1>
+            <p class="hero-tagline">Securing Your Farm's Future</p>
+            <button class="hero-btn" onclick="showAuth()">Get Started</button>
+        </div>
+    </div>
+    
+    <!-- Auth Modal (compact version) -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-content">
+            <div class="auth-header">
+                <h2>Welcome to DK1</h2>
+            </div>
+            <div class="auth-body">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchTab('login')">Login</button>
+                    <button class="auth-tab" onclick="switchTab('register')">Register</button>
+                </div>
+                
+                <form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" required>
+                        <div class="error-message" id="loginEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                        <div class="error-message" id="loginPasswordError"></div>
+                    </div>
+                    <button type="submit" class="auth-submit">Sign In</button>
+                    <div class="admin-link">
+                        <a onclick="showAdminRecovery()">Admin Recovery (DK1Admin2024)</a>
+                    </div>
+                </form>
+                
+                <form class="auth-form" id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Farm Name</label>
+                        <input type="text" id="registerFarmName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="registerFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="registerEmail" required>
+                        <div class="error-message" id="registerEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="registerPassword" required minlength="6">
+                    </div>
+                    <button type="submit" class="auth-submit">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Recovery Modal -->
+    <div class="modal" id="adminRecoveryModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2>Admin Recovery</h2>
+                <span class="modal-close" onclick="closeAdminRecovery()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Admin Password</label>
+                    <input type="password" id="adminPassword" placeholder="DK1Admin2024">
+                </div>
+                <div class="form-group">
+                    <label>User Email</label>
+                    <input type="email" id="recoveryEmail">
+                </div>
+                <button class="btn btn-primary" onclick="performAdminRecovery()" style="width: 100%;">Access Account</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main App -->
+    <div class="app-container" id="appContainer">
+        <div class="app-header">
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <div class="app-logo">DK1 <span id="farmNameDisplay"></span></div>
+            <button class="logout-btn" onclick="handleLogout()">Logout</button>
+        </div>
+        
+        <div class="app-body">
+            <div class="sidebar" id="sidebar">
+                <div class="nav-item active" onclick="showPage('dashboard')">
+                    <span style="font-size: 22px;">📊</span>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="showPage('cattle')">
+                    <span style="font-size: 22px;">🐮</span>
+                    <span>Livestock</span>
+                </div>
+                <div class="nav-item" onclick="showPage('breeding')">
+                    <span style="font-size: 22px;">🧬</span>
+                    <span>Lineage</span>
+                </div>
+                <div class="nav-item" onclick="showPage('health')">
+                    <span style="font-size: 22px;">💉</span>
+                    <span>Health</span>
+                </div>
+                <div class="nav-item" onclick="showPage('reports')">
+                    <span style="font-size: 22px;">📈</span>
+                    <span>Reports</span>
+                </div>
+                <div class="nav-item" onclick="showPage('future')">
+                    <span style="font-size: 22px;">🚀</span>
+                    <span>Future Features</span>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="page active">
+                    <div class="welcome-banner">
+                        <div class="welcome-title" id="welcomeTitle">Welcome Back!</div>
+                        <div style="opacity: 0.9;">Here's what's happening on your farm today</div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <div class="quick-action-card" onclick="showAddCattleModal()">
+                            <div class="quick-action-icon">➕</div>
+                            <div style="font-weight: 600; font-size: 14px;">Add Livestock</div>
+                        </div>
+                        <div class="quick-action-card" onclick="showPage('cattle')">
+                            <div class="quick-action-icon">🔍</div>
+                            <div style="font-weight: 600; font-size: 14px;">View All</div>
+                        </div>
+                        <div class="quick-action-card" onclick="showPage('breeding')">
+                            <div class="quick-action-icon">👨‍👩‍👧</div>
+                            <div style="font-weight: 600; font-size: 14px;">Lineage</div>
+                        </div>
+                        <div class="quick-action-card" onclick="showPage('health')">
+                            <div class="quick-action-icon">💊</div>
+                            <div style="font-weight: 600; font-size: 14px;">Health</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🐄</div>
+                            <div class="stat-label">Total</div>
+                            <div class="stat-value" id="totalCattle">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🧬</div>
+                            <div class="stat-label">Breeding</div>
+                            <div class="stat-value" id="activeBreeding">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💊</div>
+                            <div class="stat-label">Alerts</div>
+                            <div class="stat-value" id="healthAlerts">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⚖️</div>
+                            <div class="stat-label">Avg Weight</div>
+                            <div class="stat-value" id="avgWeight">0 kg</div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Breed Distribution</h3>
+                        <div id="breedDistribution"></div>
+                    </div>
+                </div>
+                
+                <!-- Livestock Page -->
+                <div id="cattlePage" class="page">
+                    <h1 class="page-title">Livestock</h1>
+                    <p class="page-subtitle">Manage your animals</p>
+                    
+                    <div class="cattle-filters">
+                        <input type="text" class="search-box" placeholder="🔍 Search by tag, name, breed, color, brand..." onkeyup="universalSearch(this.value)">
+                        
+                        <div style="font-size: 12px; font-weight: 700; color: var(--text-medium); margin-bottom: 10px;">FILTER BY</div>
+                        <div class="filter-row">
+                            <button class="filter-chip active" onclick="filterByType('all')">All</button>
+                            <button class="filter-chip" onclick="filterByType('Cattle')">Cattle 🐄</button>
+                            <button class="filter-chip" onclick="filterByType('Sheep')">Sheep 🐑</button>
+                            <button class="filter-chip" onclick="filterByType('Goat')">Goat 🐐</button>
+                        </div>
+                    </div>
+                    
+                    <div class="cattle-grid" id="cattleGrid"></div>
+                </div>
+                
+                <!-- Breeding/Lineage Page -->
+                <div id="breedingPage" class="page">
+                    <h1 class="page-title">Lineage & Growth</h1>
+                    <p class="page-subtitle">Track family trees and growth over time</p>
+                    
+                    <div class="content-card">
+                        <h3>How It Works</h3>
+                        <p style="margin-bottom: 15px; line-height: 1.6;">
+                            When adding livestock, enter the <strong>mother and father's tag numbers</strong>. DK1 automatically builds family trees and tracks:
+                        </p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 8px; background: var(--background); border-radius: 8px; margin-bottom: 8px;">
+                                📸 <strong>Growth Photos:</strong> Upload photos at different ages
+                            </li>
+                            <li style="padding: 8px; background: var(--background); border-radius: 8px; margin-bottom: 8px;">
+                                🧬 <strong>Genetic Lines:</strong> See which animals are related
+                            </li>
+                            <li style="padding: 8px; background: var(--background); border-radius: 8px; margin-bottom: 8px;">
+                                📈 <strong>Weight Progress:</strong> Track growth rates
+                            </li>
+                            <li style="padding: 8px; background: var(--background); border-radius: 8px;">
+                                👨‍👩‍👧 <strong>Family History:</strong> Complete ancestry records
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Health Page -->
+                <div id="healthPage" class="page">
+                    <h1 class="page-title">Health</h1>
+                    <p class="page-subtitle">Monitor animal health</p>
+                    
+                    <div class="content-card">
+                        <h3>Health Overview</h3>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; text-align: center;">
+                            <div style="padding: 20px; background: var(--background); border-radius: 10px;">
+                                <div style="font-size: 36px;">✅</div>
+                                <div style="font-size: 24px; font-weight: 700;" id="healthExcellent">0</div>
+                                <div style="font-size: 12px;">Excellent</div>
+                            </div>
+                            <div style="padding: 20px; background: var(--background); border-radius: 10px;">
+                                <div style="font-size: 36px;">👍</div>
+                                <div style="font-size: 24px; font-weight: 700;" id="healthGood">0</div>
+                                <div style="font-size: 12px;">Good</div>
+                            </div>
+                            <div style="padding: 20px; background: var(--background); border-radius: 10px;">
+                                <div style="font-size: 36px;">⚠️</div>
+                                <div style="font-size: 24px; font-weight: 700;" id="healthMonitor">0</div>
+                                <div style="font-size: 12px;">Monitor</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Reports Page -->
+                <div id="reportsPage" class="page">
+                    <h1 class="page-title">Reports & Analytics</h1>
+                    <p class="page-subtitle">Insights and performance metrics</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 30px;">
+                        <div class="content-card">
+                            <h3>Monthly Summary</h3>
+                            <div style="display: grid; gap: 12px;">
+                                <div style="display: flex; justify-between; padding: 12px; background: var(--background); border-radius: 8px;">
+                                    <span style="color: var(--text-medium);">New Births</span>
+                                    <strong id="monthlyBirths">0</strong>
+                                </div>
+                                <div style="display: flex; justify-between; padding: 12px; background: var(--background); border-radius: 8px;">
+                                    <span style="color: var(--text-medium);">Vaccinations Given</span>
+                                    <strong id="monthlyVaccinations">0</strong>
+                                </div>
+                                <div style="display: flex; justify-between; padding: 12px; background: var(--background); border-radius: 8px;">
+                                    <span style="color: var(--text-medium);">Avg Daily Weight Gain</span>
+                                    <strong id="avgDailyGain">0 kg</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-card">
+                            <h3>Growth Trends</h3>
+                            <div style="height: 200px; display: flex; align-items: center; justify-content: center; background: var(--background); border-radius: 8px;">
+                                <p style="color: var(--text-medium); text-align: center;">
+                                    Weight growth chart<br>
+                                    <span style="font-size: 12px;">(Coming with Phase 3)</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+                        <div class="content-card">
+                            <h3>Breeding Performance</h3>
+                            <div style="height: 200px; display: flex; align-items: center; justify-content: center; background: var(--background); border-radius: 8px;">
+                                <p style="color: var(--text-medium); text-align: center;">
+                                    Success rate chart<br>
+                                    <span style="font-size: 12px;">(Coming with Phase 3)</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="content-card">
+                            <h3>Export Reports</h3>
+                            <div style="display: grid; gap: 12px;">
+                                <button class="btn btn-primary" onclick="exportData()" style="width: 100%;">
+                                    📊 Export All Data (JSON)
+                                </button>
+                                <button class="btn btn-primary" onclick="alert('Full herd report will be exported as PDF in future updates')" style="width: 100%;">
+                                    📄 Export Herd Report
+                                </button>
+                                <button class="btn btn-primary" onclick="alert('Health records will be exported as PDF in future updates')" style="width: 100%;">
+                                    💉 Export Health Records
+                                </button>
+                                <button class="btn btn-primary" onclick="alert('Breeding data will be exported as PDF in future updates')" style="width: 100%;">
+                                    🧬 Export Breeding Data
+                                </button>
+                            </div>
+                            <p style="margin-top: 12px; font-size: 13px; color: var(--text-medium);">
+                                PDF export coming in future updates. JSON backup available now.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Future Features Page -->
+                <div id="futurePage" class="page">
+                    <h1 class="page-title">Future Developments</h1>
+                    <p class="page-subtitle">What's coming to DK1</p>
+                    
+                    <div class="content-card">
+                        <h3>🎯 Our Vision</h3>
+                        <p style="line-height: 1.8; font-size: 15px;">
+                            DK1 is designed to be the <strong>most comprehensive livestock management system</strong> available. 
+                            Unlike government-mandated systems, we're building features that farmers actually need and want.
+                        </p>
+                    </div>
+                    
+                    <h2 style="font-size: 24px; margin: 30px 0 20px; color: var(--primary-dark);">Coming Soon</h2>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">📧</div>
+                            <div class="feature-title">Email & SMS Alerts</div>
+                            <div class="feature-description">
+                                Automatic notifications for vaccinations, breeding cycles, weight milestones, and health alerts sent directly to your phone and email.
+                            </div>
+                            <div class="feature-status status-coming">Coming: Phase 1</div>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">📹</div>
+                            <div class="feature-title">CCTV Integration</div>
+                            <div class="feature-description">
+                                Connect your security cameras to monitor livestock 24/7. Get alerts for unusual activity, fence breaches, and predator detection.
+                            </div>
+                            <div class="feature-status status-coming">Coming: Phase 2</div>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">🌡️</div>
+                            <div class="feature-title">IoT Smart Sensors</div>
+                            <div class="feature-description">
+                                Smart collars and ear tags that monitor temperature, activity levels, and location in real-time. Early disease detection.
+                            </div>
+                            <div class="feature-status status-coming">Coming: Phase 2</div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card" style="margin-top: 40px;">
+                        <h3>📋 DK1 vs Government System</h3>
+                        <p style="margin-bottom: 20px; font-size: 14px; color: var(--text-medium);">
+                            See how DK1 compares to current mandatory systems
+                        </p>
+                        
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Government System</th>
+                                    <th>DK1 (Now)</th>
+                                    <th>DK1 (Future)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Basic Record Keeping</strong></td>
+                                    <td class="check-yes">✓</td>
+                                    <td class="check-yes">✓</td>
+                                    <td class="check-yes">✓</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Photo Upload</strong></td>
+                                    <td class="check-no">✗</td>
+                                    <td class="check-yes">✓ Unlimited</td>
+                                    <td class="check-yes">✓ Unlimited</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Growth Tracking</strong></td>
+                                    <td class="check-no">✗</td>
+                                    <td class="check-yes">✓ Timeline</td>
+                                    <td class="check-yes">✓ Timeline</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Family Tree/Lineage</strong></td>
+                                    <td class="check-no">✗</td>
+                                    <td class="check-yes">✓ Visual</td>
+                                    <td class="check-yes">✓ Multi-gen</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Custom Names</strong></td>
+                                    <td class="check-no">✗</td>
+                                    <td class="check-yes">✓</td>
+                                    <td class="check-yes">✓</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Brand Recording</strong></td>
+                                    <td class="check-no">✗</td>
+                                    <td class="check-yes">✓</td>
+                                    <td class="check-yes">✓</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Color Tracking</strong></td>
+                                    <td class="check-no">✗</td>
+                                    <td class="check-yes">✓ Free text</td>
+                                    <td class="check-yes">✓ Free text</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mobile Access</strong></td>
+                                    <td class="check-no">✗ Desktop only</td>
+                                    <td class="check-yes">✓ Full mobile</td>
+                                    <td class="check-yes">✓ Native apps</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Offline Support</strong></td>
+                                    <td class="check-no">✗</td>
+                                    <td class="check-yes">✓</td>
+                                    <td class="check-yes">✓ Enhanced</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Email & SMS Alerts</strong></td>
+                                    <td class="check-no">✗</td>
+                                    <td class="check-no">Coming</td>
+                                    <td class="check-yes">✓</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CCTV Integration</strong></td>
+                                    <td class="check-no">✗</td>
+                                    <td class="check-no">Coming</td>
+                                    <td class="check-yes">✓</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>IoT Smart Sensors</strong></td>
+                                    <td class="check-no">✗</td>
+                                    <td class="check-no">Coming</td>
+                                    <td class="check-yes">✓</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <button class="add-cattle-fab" onclick="showAddCattleModal()" id="addCattleFab">+</button>
+    
+    <!-- Add Livestock Modal -->
+    <div class="modal" id="cattleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Livestock</h2>
+                <span class="modal-close" onclick="closeCattleModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="cattleForm" onsubmit="handleSaveCattle(event)">
+                    <div class="image-upload-section">
+                        <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">📷 Photos</div>
+                        <div class="image-gallery" id="imageGallery"></div>
+                        <input type="file" id="imageInput" accept="image/*" multiple style="display: none;" onchange="handleImageUpload(event)">
+                        <button type="button" class="upload-btn" onclick="document.getElementById('imageInput').click()">Upload Photos</button>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Animal Type *</label>
+                            <select class="form-select" id="animalType" required onchange="updateBreedOptions()">
+                                <option value="">Select</option>
+                                <option value="Cattle">Cattle</option>
+                                <option value="Sheep">Sheep</option>
+                                <option value="Goat">Goat</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tag Number *</label>
+                            <input type="text" class="form-input" id="tagNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Name (Optional)</label>
+                            <input type="text" class="form-input" id="animalName" placeholder="e.g., Mmaofit">
+                        </div>
+                        <div class="form-group">
+                            <label>Brand/Mark (Optional)</label>
+                            <input type="text" class="form-input" id="brand" placeholder="e.g., DK, Circle-K">
+                        </div>
+                        <div class="form-group">
+                            <label>Breed *</label>
+                            <select class="form-select" id="breed" required>
+                                <option value="">Select type first</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Color</label>
+                            <input type="text" class="form-input" id="color" placeholder="Describe color (e.g., red with white spots, black, brown)">
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth *</label>
+                            <input type="date" class="form-input" id="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Gender *</label>
+                            <select class="form-select" id="gender" required>
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Weight (kg)</label>
+                            <input type="number" class="form-input" id="weight" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Breeding Status</label>
+                            <select class="form-select" id="breedingStatus">
+                                <option value="Not Breeding">Not Breeding</option>
+                                <option value="Active">Active</option>
+                                <option value="Pregnant">Pregnant</option>
+                                <option value="Young">Young</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Health Status</label>
+                            <select class="form-select" id="healthStatus">
+                                <option value="Excellent">Excellent</option>
+                                <option value="Good">Good</option>
+                                <option value="Monitor">Monitor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mother's Tag</label>
+                            <input type="text" class="form-input" id="motherTag" placeholder="For lineage">
+                        </div>
+                        <div class="form-group">
+                            <label>Father's Tag</label>
+                            <input type="text" class="form-input" id="fatherTag" placeholder="For lineage">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Feed Notes</label>
+                        <textarea class="form-textarea" id="feedNotes" placeholder="Special diet, supplements..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Health Notes</label>
+                        <textarea class="form-textarea" id="healthNotes" placeholder="Vaccinations, medical history..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeCattleModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const BREEDS = {
+            Cattle: ['Angus', 'Brahman', 'Hereford', 'Simmental', 'Charolais', 'Beefmaster', 'Limousin', 'Bonsmara', 'Tswana', 'Afrikaner', 'Brangus'],
+            Sheep: ['Merino', 'Dorper', 'Damara', 'Persian', 'Dohne Merino', 'Dormer', 'Meatmaster', 'Suffolk'],
+            Goat: ['Boer', 'Kalahari Red', 'Savanna', 'Tswana', 'Toggenburg', 'Saanen', 'Alpine']
+        };
+        
+        let currentUser = null;
+        let cattleData = [];
+        let allCattleData = [];
+        let uploadedImages = [];
+        const ADMIN_PASSWORD = 'DK1Admin2024';
+        
+        function initializeStorage() {
+            if (!localStorage.getItem('dk1_users')) localStorage.setItem('dk1_users', JSON.stringify([]));
+            if (!localStorage.getItem('dk1_cattle')) {
+                const examples = [
+                    { id: 1, userId: 'example', tagNumber: 'A001', name: 'Mmaofit', brand: 'DK', color: 'Red with white patches', animalType: 'Cattle', breed: 'Angus', dob: '2022-03-15', gender: 'Female', weight: 450, breedingStatus: 'Pregnant', healthStatus: 'Excellent', motherTag: null, fatherTag: null, feedNotes: 'High-protein feed during pregnancy. Access to quality pasture.', healthNotes: 'Last vaccination: Dec 2025. Due for calf: March 2026. Excellent breeding cow.', images: [], isExample: true, createdAt: '2023-01-01T00:00:00Z' },
+                    { id: 2, userId: 'example', tagNumber: 'B052', name: null, brand: 'DK', color: 'Grey', animalType: 'Cattle', breed: 'Brahman', dob: '2021-08-22', gender: 'Male', weight: 580, breedingStatus: 'Active', healthStatus: 'Excellent', motherTag: null, fatherTag: null, feedNotes: 'Premium bull feed. Mineral supplements daily.', healthNotes: 'Premium breeding bull. Excellent genetics. Heat tolerant.', images: [], isExample: true, createdAt: '2023-01-01T00:00:00Z' },
+                    { id: 3, userId: 'example', tagNumber: 'H103', name: null, brand: 'DK', color: 'Brown and white', animalType: 'Cattle', breed: 'Hereford', dob: '2023-05-10', gender: 'Female', weight: 320, breedingStatus: 'Young', healthStatus: 'Excellent', motherTag: 'A001', fatherTag: 'B052', feedNotes: 'Growth formula feed. Regular pasture rotation.', healthNotes: 'Young heifer with excellent growth rate. Shows strong hybrid vigor.', images: [], isExample: true, createdAt: '2023-05-10T00:00:00Z' },
+                    { id: 4, userId: 'example', tagNumber: 'S001', name: null, brand: 'DK', color: 'White', animalType: 'Sheep', breed: 'Dorper', dob: '2024-01-15', gender: 'Male', weight: 45, breedingStatus: 'Active', healthStatus: 'Excellent', motherTag: null, fatherTag: null, feedNotes: 'Sheep pellets and lucerne hay.', healthNotes: 'Excellent breeding ram. Good conformation.', images: [], isExample: true, createdAt: '2024-01-15T00:00:00Z' },
+                    { id: 5, userId: 'example', tagNumber: 'T001', name: null, brand: 'DK', color: 'Mixed brown', animalType: 'Cattle', breed: 'Tswana', dob: '2023-08-12', gender: 'Female', weight: 380, breedingStatus: 'Not Breeding', healthStatus: 'Good', motherTag: null, fatherTag: null, feedNotes: 'Natural grazing, drought resistant.', healthNotes: 'Indigenous breed, well adapted to local conditions.', images: [], isExample: true, createdAt: '2023-08-12T00:00:00Z' }
+                ];
+                localStorage.setItem('dk1_cattle', JSON.stringify(examples));
+            }
+        }
+        
+        function saveToStorage(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+        function getFromStorage(key) { const data = localStorage.getItem(key); return data ? JSON.parse(data) : null; }
+        
+        function toggleMenu() { document.getElementById('sidebar').classList.toggle('mobile-open'); }
+        function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.toLowerCase()); }
+        function showError(id, msg) { const el = document.getElementById(id); el.textContent = msg; el.classList.add('show'); }
+        function clearError(id) { document.getElementById(id).classList.remove('show'); }
+        
+        function updateBreedOptions() {
+            const type = document.getElementById('animalType').value;
+            const select = document.getElementById('breed');
+            select.innerHTML = '<option value="">Select Breed</option>';
+            if (type && BREEDS[type]) {
+                BREEDS[type].forEach(breed => {
+                    const opt = document.createElement('option');
+                    opt.value = breed;
+                    opt.textContent = breed;
+                    select.appendChild(opt);
+                });
+            }
+        }
+        
+        function switchTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            if (tab === 'login') {
+                document.querySelectorAll('.auth-tab')[0].classList.add('active');
+                document.querySelectorAll('.auth-form')[0].classList.add('active');
+            } else {
+                document.querySelectorAll('.auth-tab')[1].classList.add('active');
+                document.querySelectorAll('.auth-form')[1].classList.add('active');
+            }
+        }
+        
+        function showAuth() { document.getElementById('authModal').style.display = 'block'; }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            clearError('loginEmailError'); clearError('loginPasswordError');
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            if (!validateEmail(email)) { showError('loginEmailError', 'Invalid email'); return; }
+            const users = getFromStorage('dk1_users') || [];
+            const user = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+            if (user) { currentUser = user; loginSuccess(); }
+            else { showError('loginPasswordError', 'Invalid credentials'); }
+        }
+        
+        function handleRegister(e) {
+            e.preventDefault();
+            clearError('registerEmailError');
+            const farmName = document.getElementById('registerFarmName').value.trim();
+            const fullName = document.getElementById('registerFullName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            if (!validateEmail(email)) { showError('registerEmailError', 'Invalid email'); return; }
+            if (password.length < 6) { showError('registerEmailError', 'Password too short'); return; }
+            const users = getFromStorage('dk1_users') || [];
+            if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) { showError('registerEmailError', 'Email already registered'); return; }
+            const newUser = { id: Date.now(), farmName, fullName, email, password, isAdmin: users.length === 0, createdAt: new Date().toISOString() };
+            users.push(newUser);
+            saveToStorage('dk1_users', users);
+            currentUser = newUser;
+            loginSuccess();
+        }
+        
+        function loginSuccess() {
+            document.getElementById('authModal').style.display = 'none';
+            document.getElementById('heroSection').style.display = 'none';
+            document.getElementById('appContainer').style.display = 'block';
+            document.getElementById('addCattleFab').style.display = 'block';
+            document.getElementById('farmNameDisplay').textContent = ' | ' + currentUser.farmName;
+            document.getElementById('welcomeTitle').textContent = 'Welcome Back, ' + currentUser.fullName.split(' ')[0] + '!';
+            loadUserCattle();
+            updateDashboard();
+        }
+        
+        function handleLogout() {
+            if (confirm('Logout?')) {
+                currentUser = null;
+                cattleData = [];
+                document.getElementById('appContainer').style.display = 'none';
+                document.getElementById('addCattleFab').style.display = 'none';
+                document.getElementById('heroSection').style.display = 'flex';
+            }
+        }
+        
+        function showAdminRecovery() {
+            document.getElementById('authModal').style.display = 'none';
+            document.getElementById('adminRecoveryModal').style.display = 'block';
+        }
+        
+        function closeAdminRecovery() {
+            document.getElementById('adminRecoveryModal').style.display = 'none';
+            document.getElementById('authModal').style.display = 'block';
+        }
+        
+        function performAdminRecovery() {
+            const pass = document.getElementById('adminPassword').value;
+            const email = document.getElementById('recoveryEmail').value.trim();
+            if (pass !== ADMIN_PASSWORD) { alert('Invalid admin password'); return; }
+            if (!validateEmail(email)) { alert('Invalid email'); return; }
+            const users = getFromStorage('dk1_users') || [];
+            const user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+            if (!user) { alert('User not found'); return; }
+            currentUser = user;
+            document.getElementById('adminRecoveryModal').style.display = 'none';
+            loginSuccess();
+        }
+        
+        function loadUserCattle() {
+            allCattleData = getFromStorage('dk1_cattle') || [];
+            cattleData = allCattleData.filter(c => c.userId === currentUser.id || c.isExample);
+            renderCattleGrid();
+        }
+        
+        function showAddCattleModal() {
+            document.getElementById('cattleForm').reset();
+            document.getElementById('imageGallery').innerHTML = '';
+            uploadedImages = [];
+            document.getElementById('cattleModal').style.display = 'block';
+        }
+        
+        function closeCattleModal() {
+            document.getElementById('cattleModal').style.display = 'none';
+            uploadedImages = [];
+        }
+        
+        function handleImageUpload(e) {
+            const files = Array.from(e.target.files);
+            files.forEach(file => {
+                if (file.size > 5 * 1024 * 1024) { alert('Image too large'); return; }
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    uploadedImages.push(event.target.result);
+                    renderImageGallery();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        function renderImageGallery() {
+            document.getElementById('imageGallery').innerHTML = uploadedImages.map((img, i) => `
+                <div class="image-item">
+                    <img src="${img}">
+                    <button type="button" class="image-remove" onclick="removeImage(${i})">×</button>
+                </div>
+            `).join('');
+        }
+        
+        function removeImage(index) {
+            uploadedImages.splice(index, 1);
+            renderImageGallery();
+        }
+        
+        function handleSaveCattle(e) {
+            e.preventDefault();
+            const cattle = {
+                id: Date.now(),
+                userId: currentUser.id,
+                tagNumber: document.getElementById('tagNumber').value,
+                name: document.getElementById('animalName').value,
+                brand: document.getElementById('brand').value,
+                color: document.getElementById('color').value,
+                animalType: document.getElementById('animalType').value,
+                breed: document.getElementById('breed').value,
+                dob: document.getElementById('dob').value,
+                gender: document.getElementById('gender').value,
+                weight: parseFloat(document.getElementById('weight').value) || 0,
+                breedingStatus: document.getElementById('breedingStatus').value,
+                healthStatus: document.getElementById('healthStatus').value,
+                motherTag: document.getElementById('motherTag').value,
+                fatherTag: document.getElementById('fatherTag').value,
+                feedNotes: document.getElementById('feedNotes').value,
+                healthNotes: document.getElementById('healthNotes').value,
+                images: uploadedImages,
+                isExample: false,
+                createdAt: new Date().toISOString()
+            };
+            allCattleData.push(cattle);
+            saveToStorage('dk1_cattle', allCattleData);
+            loadUserCattle();
+            updateDashboard();
+            closeCattleModal();
+        }
+        
+        function renderCattleGrid() {
+            const grid = document.getElementById('cattleGrid');
+            if (cattleData.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-medium);">No livestock found. Click + to add!</p>';
+                return;
+            }
+            grid.innerHTML = cattleData.map(c => {
+                const age = calculateAge(c.dob);
+                const img = c.images && c.images.length > 0 ? c.images[0] : null;
+                const emoji = c.animalType === 'Cattle' ? (c.gender === 'Male' ? '🐂' : '🐄') : c.animalType === 'Sheep' ? '🐑' : '🐐';
+                return `
+                    <div class="cattle-card ${c.isExample ? 'example' : ''}">
+                        ${c.isExample ? '<div class="example-badge">EXAMPLE DATA</div>' : ''}
+                        <div class="cattle-image-container">
+                            ${img ? `<img src="${img}" class="cattle-image">` : `<div class="cattle-image-placeholder">${emoji}</div>`}
+                            <div class="cattle-badge">${c.gender === 'Male' ? '♂️' : '♀️'} ${c.animalType}</div>
+                        </div>
+                        <div class="cattle-info">
+                            <div class="cattle-tag">${c.tagNumber}${c.isExample ? ' (Example)' : ''}</div>
+                            ${c.name ? `<div class="cattle-name">"${c.name}"</div>` : ''}
+                            <div class="cattle-breed">${c.breed}${c.brand ? ` • Brand: ${c.brand}` : ''}</div>
+                            ${c.color ? `<div style="font-size: 12px; color: var(--text-medium); margin-bottom: 12px;">Color: ${c.color}</div>` : ''}
+                            <div class="cattle-details">
+                                <div><div class="detail-label">Age</div><div class="detail-value">${age}</div></div>
+                                <div><div class="detail-label">Weight</div><div class="detail-value">${c.weight} kg</div></div>
+                                <div><div class="detail-label">Status</div><div class="detail-value">${c.breedingStatus}</div></div>
+                                <div><div class="detail-label">Health</div><div class="health-status health-${c.healthStatus.toLowerCase()}">${c.healthStatus}</div></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function calculateAge(dob) {
+            const birth = new Date(dob);
+            const today = new Date();
+            const diff = Math.ceil((today - birth) / (1000 * 60 * 60 * 24));
+            if (diff < 365) return Math.floor(diff / 30) + ' mo';
+            const y = Math.floor(diff / 365);
+            const m = Math.floor((diff % 365) / 30);
+            return `${y}y ${m}mo`;
+        }
+        
+        function universalSearch(term) {
+            term = term.toLowerCase();
+            if (!term) { loadUserCattle(); return; }
+            cattleData = allCattleData.filter(c => 
+                (c.userId === currentUser.id || c.isExample) &&
+                (c.tagNumber.toLowerCase().includes(term) || 
+                 (c.name && c.name.toLowerCase().includes(term)) ||
+                 (c.brand && c.brand.toLowerCase().includes(term)) ||
+                 (c.color && c.color.toLowerCase().includes(term)) ||
+                 c.breed.toLowerCase().includes(term) || 
+                 c.animalType.toLowerCase().includes(term))
+            );
+            renderCattleGrid();
+        }
+        
+        function filterByType(type) {
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            if (type === 'all') loadUserCattle();
+            else {
+                cattleData = allCattleData.filter(c => (c.userId === currentUser.id || c.isExample) && c.animalType === type);
+                renderCattleGrid();
+            }
+        }
+        
+        function updateDashboard() {
+            const user = cattleData.filter(c => c.userId === currentUser.id);
+            const total = user.length;
+            const breeding = user.filter(c => c.breedingStatus === 'Active' || c.breedingStatus === 'Pregnant').length;
+            const excellent = user.filter(c => c.healthStatus === 'Excellent').length;
+            const good = user.filter(c => c.healthStatus === 'Good').length;
+            const monitor = user.filter(c => c.healthStatus === 'Monitor').length;
+            const avgW = total > 0 ? Math.round(user.reduce((s, c) => s + c.weight, 0) / total) : 0;
+            document.getElementById('totalCattle').textContent = total;
+            document.getElementById('activeBreeding').textContent = breeding;
+            document.getElementById('healthAlerts').textContent = monitor;
+            document.getElementById('avgWeight').textContent = avgW + ' kg';
+            document.getElementById('healthExcellent').textContent = excellent;
+            document.getElementById('healthGood').textContent = good;
+            document.getElementById('healthMonitor').textContent = monitor;
+            
+            const breeds = {};
+            user.forEach(c => { breeds[c.breed] = (breeds[c.breed] || 0) + 1; });
+            document.getElementById('breedDistribution').innerHTML = Object.keys(breeds).length > 0 ?
+                Object.entries(breeds).map(([b, count]) => `
+                    <div style="display: flex; justify-between; align-items: center; margin-bottom: 12px;">
+                        <span style="font-weight: 600; font-size: 14px;">${b}</span>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div class="progress-bar" style="width: 100px;">
+                                <div class="progress-fill" style="width: ${(count/total)*100}%;"></div>
+                            </div>
+                            <span style="font-weight: 700;">${count}</span>
+                        </div>
+                    </div>
+                `).join('') : '<p style="color: var(--text-medium); font-size: 14px;">No livestock yet</p>';
+        }
+        
+        function exportData() {
+            const data = {
+                users: getFromStorage('dk1_users'),
+                cattle: getFromStorage('dk1_cattle'),
+                exportDate: new Date().toISOString()
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `dk1-backup-${Date.now()}.json`;
+            a.click();
+        }
+        
+        function showPage(id) {
+            document.getElementById('sidebar').classList.remove('mobile-open');
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(id + 'Page').classList.add('active');
+            event.target.closest('.nav-item').classList.add('active');
+        }
+        
+        window.onload = function() {
+            initializeStorage();
+        };
+        
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal') || e.target.classList.contains('auth-modal')) {
+                e.target.style.display = 'none';
+            }
+            if (!e.target.closest('.sidebar') && !e.target.closest('.menu-toggle')) {
+                document.getElementById('sidebar').classList.remove('mobile-open');
+            }
+        };
+    </script>
+</body>
+</html>
